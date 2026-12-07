@@ -27,7 +27,17 @@
       <div class="calendar-toolbar">
         <div class="calendar-status">
           <span class="side-top" id="side-top">Hoy</span>
-          <span class="today-number" id="today-number">02</span>
+          <span class="today-number" id="today-number">--</span>
+          <script>
+            (() => {
+              const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
+                timeZone: 'America/Lima', year: 'numeric', month: 'numeric', day: 'numeric'
+              }).formatToParts(new Date()).filter(part => part.type !== 'literal').map(part => [part.type, Number(part.value)]));
+              const unlocked = parts.year < 2026 || (parts.year === 2026 && parts.month < 12)
+                ? 0 : parts.year > 2026 ? 24 : Math.min(24, parts.day);
+              document.getElementById('today-number').textContent = String(unlocked || 1).padStart(2, '0');
+            })();
+          </script>
         </div>
         <div class="menu-shell">
           <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
