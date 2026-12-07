@@ -25,3 +25,15 @@
 @media(max-width:600px){.anniversary-rose{max-width:300px}.anniversary-rose img{max-height:250px}.seven-lights{gap:9px}.seven-lights .light-balloon{width:41px;height:53px}}
 @media(max-width:600px){.anniversary-finale{padding:14px 5px;font-size:18px;line-height:1.5}}
 @media(prefers-reduced-motion:reduce){.seven-lights .light-balloon:before,.seven-lights .light-balloon.popping:before,.light-balloon.popping .light-petal{animation:none;transition:none}}
+
+.anniversary-slider-heading{margin:19px 0 5px;color:#87525a;font:italic 20px/1.3 var(--serif);text-align:center}
+.anniversary-slider-empty{margin:12px auto 20px;color:#8c715d;font:italic 16px/1.5 var(--serif);text-align:center}
+.anniversary-carousel{max-width:500px;margin:0 auto;touch-action:pan-y}
+.anniversary-carousel .memory-card{max-width:440px;margin:14px auto 5px;transform:none}
+.anniversary-carousel .memory-card img{max-height:370px;object-fit:contain}
+.anniversary-carousel-controls{margin:9px auto 14px}
+.anniversary-carousel-controls span{min-width:180px;text-align:center}
+.anniversary-carousel-controls button:disabled{opacity:.35;cursor:default}
+.anniversary-carousel-controls button:focus-visible{outline:3px solid #a6425b;outline-offset:3px}
+.seven-lights .light-balloon:disabled:not(.popping){opacity:.44;filter:saturate(.55);cursor:not-allowed}
+@media(max-width:600px){.anniversary-carousel .memory-card{padding:6px}.anniversary-carousel .memory-card img{max-height:330px}}
