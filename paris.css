@@ -1,0 +1,56 @@
+/* París: estilos aislados del resto de las sorpresas. */
+.modal:has(.paris-experience){width:min(960px,100%)}
+.paris-experience{background:#f9f1e6;color:#5e2637;padding:25px 25px 30px}
+.paris-experience [hidden]{display:none!important}
+.paris-heading{text-align:center;margin:0 auto 22px}
+.paris-heading .brand{font-size:11px;letter-spacing:.22em;margin:0 0 9px;color:#8b6442}
+.paris-heading h2{font:normal clamp(32px,4.7vw,48px)/1.08 Georgia,serif;margin:0 0 10px}
+.paris-heading>p:last-child{font-size:14px;color:#785f57;margin:0;line-height:1.5}
+.paris-layout{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);align-items:center;gap:25px}
+.paris-scene{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:3/4;margin:0;border-radius:80px 80px 7px 7px;background:#101f3c;box-shadow:0 12px 35px #31213627;border:1px solid #b99862}
+.paris-dinner{width:100%;height:100%;display:block;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.paris-location{position:absolute;left:50%;top:7%;transform:translateX(-50%);font:italic 19px Georgia,serif;white-space:nowrap;color:#fff0c7;text-shadow:0 2px 7px #10192a}
+.paris-fireworks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.paris-panel{min-width:0;text-align:center;padding:14px 2px;scroll-margin-top:16px}
+.paris-eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:10px;color:#8b6442;margin:0 0 15px}
+.paris-question{font:normal clamp(25px,3.4vw,36px)/1.18 Georgia,serif;margin:0 0 26px}
+.paris-input-label{display:block;text-align:left;font-size:13px;margin:0 0 8px;color:#715448}
+.paris-panel .answer-input{width:100%;box-sizing:border-box;font-size:16px;border-radius:5px;min-height:48px;background:#fffaf3}
+.paris-submit{width:100%;margin-top:12px;min-height:48px;border-radius:5px;font-size:15px}
+.paris-submit span{margin-left:10px}
+.paris-feedback{min-height:2.8em;line-height:1.4;font-size:14px;color:#8e2d45;margin:12px 0 0}
+.paris-hint{color:#795c4b;font-size:14px;line-height:1.5}
+.paris-panel .text-button{min-height:44px;padding:10px 7px;font-size:14px;color:#713b49;text-underline-offset:4px}
+.paris-experience button:focus-visible,.paris-experience input:focus-visible{outline:3px solid #b18541;outline-offset:4px}
+.paris-celebrating{padding:20px 0}
+.paris-oui{font:italic 36px/1.2 Georgia,serif;margin:0 0 20px;color:#7e3248}
+#paris-status{font-size:16px;line-height:1.6;color:#735448}
+.paris-memory-title{font:normal 27px/1.2 Georgia,serif;margin:0 0 18px}
+.paris-scratch{position:relative;aspect-ratio:4/3;width:100%;overflow:hidden;border:6px solid #fffaf3;box-sizing:border-box;box-shadow:0 7px 20px #5c344326;border-radius:3px;background:#d3b57d}
+.paris-scratch img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+.paris-scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity .8s ease;background:transparent}
+.paris-scratch.is-revealed canvas{opacity:0;pointer-events:none}
+.paris-scratch.paris-no-canvas canvas{background:linear-gradient(130deg,#eed6a4,#b68b4a,#f3dfb5)}
+.paris-scratch-help{font-size:13px;line-height:1.5;color:#7e6656;margin:13px auto 0;max-width:290px}
+.paris-letter{text-align:left;margin:21px 0 0;border-top:1px solid #d6b987;padding-top:14px;animation:paris-letter-in .7s ease both}
+.paris-letter>p{font:normal 18px/1.55 Georgia,serif;margin:0 0 14px;color:#684050}
+.paris-letter .paris-sign{font-style:italic;color:#8b354f;font-size:20px;margin:20px 0}
+.paris-letter .memory-saved{font:11px/1.4 Arial,sans-serif;color:#896b55;text-align:center;margin-top:19px}
+.paris-replay{display:block;margin:0 auto}
+.paris-experience[data-phase="fireworks"] .paris-scene{box-shadow:0 0 28px #e9c78270,0 12px 35px #31213627;transition:box-shadow 1.5s ease}
+@keyframes paris-letter-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@media(max-width:650px){
+ .paris-experience{padding:20px 16px 25px}
+ .paris-heading{margin-bottom:18px}
+ .paris-heading h2{font-size:36px}
+ .paris-heading>p:last-child{font-size:13px}
+ .paris-layout{grid-template-columns:minmax(0,1fr);gap:24px}
+ .paris-scene{width:min(100%,360px);justify-self:center;border-radius:64px 64px 6px 6px}
+ .paris-panel{width:100%;max-width:390px;justify-self:center;padding:0 0 7px}
+ .paris-question{font-size:30px;max-width:320px;margin:0 auto 23px}
+ .paris-memory-title{font-size:28px}
+ .paris-location{font-size:18px}
+ .paris-letter>p{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){.paris-experience *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.paris-scratch.no-motion canvas{transition:none}

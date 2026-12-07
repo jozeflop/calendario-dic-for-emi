@@ -1,0 +1,179 @@
+[
+  {
+    "id": "dior-jadore",
+    "days": [
+      1
+    ],
+    "product": "J’adore Eau de Parfum",
+    "url": "https://media.ulta.com/i/ulta/2636407_alt01?fmt=auto&h=600&w=600",
+    "source": "https://www.ulta.com/p/jadore-eau-de-parfum-pimprod2051019?sku=2636407",
+    "file": "dior-jadore.png",
+    "bytes": 224946
+  },
+  {
+    "id": "rare-soft-pinch",
+    "days": [
+      2,
+      4
+    ],
+    "product": "Soft Pinch",
+    "url": "https://beautizshop.com/cdn/shop/files/rarebeautyhope.png?v=1737932077&width=1500",
+    "source": "https://beautizshop.com/products/rare-beautty-mini-soft-pinch-hope",
+    "file": "rare-soft-pinch.png",
+    "bytes": 946610
+  },
+  {
+    "id": "mac-ruby-woo",
+    "days": [
+      3
+    ],
+    "product": "Ruby Woo",
+    "url": "https://sdcdn.io/mac/mx/mac_sku_M0N904_1x1_0.png?height=1080&width=1080",
+    "source": "https://m.maccosmetics.com.mx/product/13854/52593/productos/maquillaje/labios/labiales/labial-retro-matte?shade=Ruby_Woo",
+    "file": "mac-ruby-woo.png",
+    "bytes": 265649
+  },
+  {
+    "id": "loreal-lash-paradise",
+    "days": [
+      6
+    ],
+    "product": "Lash Paradise",
+    "url": "https://prokosmeetika.ee/upload/data/L%27OREAL%20PARIS/3600523897308.jpg",
+    "source": "https://prokosmeetika.ee/en/product/40948",
+    "file": "loreal-lash-paradise.jpg",
+    "bytes": 24667
+  },
+  {
+    "id": "moira-chasing-eternity",
+    "days": [
+      7
+    ],
+    "product": "Chasing Eternity",
+    "url": "https://www.godies.fi/cdn/shop/files/MOIRAChasingEternityEyeshadowPalette_1.png?v=1724325315&width=720",
+    "source": "https://www.godies.fi/collections/moira",
+    "file": "moira-chasing-eternity.jpg",
+    "bytes": 121614
+  },
+  {
+    "id": "revlon-super-lustrous",
+    "days": [
+      9
+    ],
+    "product": "Super Lustrous",
+    "url": "https://media.ulta.com/i/ulta/1741437?fmt=auto&h=800&w=800",
+    "source": "https://www.ulta.com/p/super-lustrous-lipstick-xlsImpprod2940211?sku=1741437",
+    "file": "revlon-super-lustrous.png",
+    "bytes": 203636
+  },
+  {
+    "id": "maybelline-lifter",
+    "days": [
+      10
+    ],
+    "product": "Lifter Gloss",
+    "url": "https://www.vita.no/globalassets/produktbilder/3600531609764_0.jpg",
+    "source": "https://www.vita.no/maybelline-new-york/lifter-gloss/maybelline-lifter-gloss",
+    "file": "maybelline-lifter.jpg",
+    "bytes": 355214
+  },
+  {
+    "id": "ysl-libre",
+    "days": [
+      11
+    ],
+    "product": "Libre Eau de Parfum",
+    "url": "https://media.cdn.kaufland.de/product-images/1024x1024/2d69291f32077b09771d39abdd65f319.jpg",
+    "source": "https://www.kaufland.de/product/340849171/",
+    "file": "ysl-libre.jpg",
+    "bytes": 62315
+  },
+  {
+    "id": "sephora-colorful",
+    "days": [
+      13
+    ],
+    "product": "Colorful Eyeshadow",
+    "url": "https://media.kohlsimg.com/is/image/kohls/5099177_Perfectly_Pink?hei=1000&op_sharpen=1&wid=1000",
+    "source": "https://www.kohls.com/product/prd-5099177/sephora-collection-sephora-colorful-eyeshadow.jsp",
+    "file": "sephora-colorful.jpg",
+    "bytes": 157136
+  },
+  {
+    "id": "ordinary-niacinamide",
+    "days": [
+      14
+    ],
+    "product": "Niacinamide 10% + Zinc 1%",
+    "url": "https://www.spacenk.com/on/demandware.static/-/Sites-spacenkmastercatalog/default/dw333f7876/products/ORDINARY/UK200029817_ORDINARY.jpg",
+    "source": "https://www.spacenk.com/us/skincare/treatment/blemish-acne-treatment/niacinamide-10-zinc-1-MUK200029813.html",
+    "file": "ordinary-niacinamide.jpg",
+    "bytes": 85237
+  },
+  {
+    "id": "nars-afterglow",
+    "days": [
+      16
+    ],
+    "product": "Afterglow Liquid Blush",
+    "url": "https://bizweb.dktcdn.net/100/514/727/products/nars-afterglow-liquid-blush-orgasm-fullbox.jpg?v=1756808799277",
+    "source": "https://bocosmetics.vn/ma-hong-dang-kem-nars-afterglow-liquid-blush-1",
+    "file": "nars-afterglow.jpg",
+    "bytes": 208973
+  },
+  {
+    "id": "lancome-lash-idole",
+    "days": [
+      17
+    ],
+    "product": "Lash Idôle",
+    "url": "https://cdn.flaconi.net/media/catalog/product/3/6/3614273066365_c.jpg?c=at&q=80&r=1UuOsQ&w=1200",
+    "source": "https://www.flaconi.at/make-up/lancome/lash-idole/lancome-lash-idole-mascara.html",
+    "file": "lancome-lash-idole.jpg",
+    "bytes": 43718
+  },
+  {
+    "id": "laneige-lip-mask",
+    "days": [
+      19
+    ],
+    "product": "Lip Sleeping Mask",
+    "url": "https://28glow.is/cdn/shop/files/DBD13B81-BD20-41BF-A874-1779FB2E1113.jpg?v=1734359776",
+    "source": "https://28glow.is/en/products/laneige-lip-sleeping-mask-berry-rouge",
+    "file": "laneige-lip-mask.jpg",
+    "bytes": 92042
+  },
+  {
+    "id": "fenty-gloss-bomb",
+    "days": [
+      20
+    ],
+    "product": "Gloss Bomb",
+    "url": "https://d3pllp7nz3wmw5.cloudfront.net/product_images/35160979102-1_XL.jpg",
+    "source": "https://www.cosmeticsnow.com.au/iteminfo/fenty-beauty-by-rihanna-gloss-bomb-universal-lip-luminizer-fenty-glow-9ml",
+    "file": "fenty-gloss-bomb.jpg",
+    "bytes": 197124
+  },
+  {
+    "id": "benefit-hoola",
+    "days": [
+      22
+    ],
+    "product": "Hoola Bronzer",
+    "url": "https://ecsmedia.pl/c/benefit-hoola-matte-bronzer-matowy-puder-brazujacy-8g-b-iext214309724.jpg",
+    "source": "https://www.empik.com/benefit-hoola-matte-bronzer-matowy-puder-brazujacy-8g-benefit%2Cp1359970415%2Cperfumy-p",
+    "file": "benefit-hoola.jpg",
+    "bytes": 93752
+  },
+  {
+    "id": "good-girl",
+    "days": [
+      23
+    ],
+    "product": "Good Girl",
+    "url": "https://cdn.notinoimg.com/detail_main_lq/carolina-herrera/8411061818961_02/good-girl___220407.jpg",
+    "source": "https://www.notino.nl/carolina-herrera/good-girl-eau-de-parfum-voor-vrouwen/",
+    "file": "good-girl.jpg",
+    "bytes": 75848
+  }
+]

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#591525">
+  <meta name="description" content="Un diciembre para descubrir: pequeños regalos, recuerdos y sorpresas preparadas con cariño.">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Diciembre para ti</title>
+  <link rel="icon" href="assets/heart.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="sweaters.css">
+  <link rel="stylesheet" href="paris.css">
+  <script src="calendar-core.js" defer></script>
+  <script src="calendar-data.js" defer></script>
+  <script src="sweaters.js" defer></script>
+  <script src="paris.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <main class="page">
+    <header class="hero"><h1>Diciembre para ti.</h1><p class="hero-subtitle">Una sorpresa cada día ✦</p></header>
+    <section class="layout" aria-label="Calendario de adviento">
+      <div class="calendar-toolbar">
+        <div class="calendar-status">
+          <span class="side-top" id="side-top">Hoy</span>
+          <span class="today-number" id="today-number">02</span>
+        </div>
+        <div class="menu-shell">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          <div class="menu-panel" id="menu-panel" hidden><p class="countdown" id="countdown"></p>
+            <div class="collection-progress"><span id="opened-count">0 de 24 abiertas</span><div class="progress-track"><i id="progress-fill"></i></div></div>
+            <div class="side-actions">
+              <button class="tool-button" id="album-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18M12 8h4M12 12h4"/></svg>Mis recuerdos <span id="memory-count">0</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="calendar" id="calendar">
+        <div class="fairy-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="grid" id="grid" aria-label="24 puertas del calendario" inert></div>
+        <div class="wrap-overlay" id="wrap-overlay">
+          <div class="ribbon-h"></div><div class="ribbon-v"></div>
+          <button class="wrap-button" id="unwrap" type="button" aria-label="Mantén presionado para desatar el lazo">
+            <i class="loop left"></i><i class="loop right"></i><i class="knot"></i><i class="tail left"></i><i class="tail right"></i><span class="wrap-progress"><i></i></span>
+          </button>
+          <span class="wrap-label">Mantén el lazo un instante</span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="modal-backdrop" id="backdrop" hidden>
+    <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <header class="modal-header"><span id="modal-day"></span><button class="close" id="close" type="button" aria-label="Cerrar sorpresa">×</button></header>
+      <div id="modal-content"></div>
+    </section>
+  </div>
+  <div class="celebration" id="celebration" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="no-script">Activa JavaScript para abrir las sorpresas de tu calendario.</p></noscript>
+</body>
+</html>

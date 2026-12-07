@@ -1,0 +1,4 @@
+Tool: built-in image_gen.
+White input: codex-clipboard-iXmQK0.png. Black input: codex-clipboard-NyDDGW.png.
+Prompt set: Extract each actual garment from its photo onto a transparent background. Upright, entire crewneck sweater, sleeves down and outward, natural fabric, preserve white sweatshirt and small chest logo / black knit with mottled gray horizontal stripes. No body, face, mannequin, furniture, floor or props. Soft photographic lighting.
+Animation is in sweaters.js and sweaters.css; source photographs remain untouched.
