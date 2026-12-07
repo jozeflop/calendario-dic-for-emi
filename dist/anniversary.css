@@ -1,0 +1,24 @@
+.tester-tools{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:0 auto 14px;color:#70223c;font-size:13px}
+.tester-tools[hidden]{display:none}
+.tester-tools button{padding:8px 13px;border:1px solid #bc8790;border-radius:20px;background:#fff8ef;color:#70223c;font:inherit}
+.tester-tools button:focus-visible,.light-balloon:focus-visible{outline:3px solid #a6425b;outline-offset:3px}
+.anniversary-rose{max-width:350px;margin:18px auto 22px;padding:9px;background:linear-gradient(135deg,#fff9ef,#eedbd0);border:1px solid #d8bca8;border-radius:15px;box-shadow:0 14px 34px #651c3020}
+.anniversary-rose img{display:block;width:100%;max-height:300px;object-fit:cover;object-position:center 44%;border-radius:10px}
+.anniversary-rose figcaption{padding:9px 8px 3px;color:#805b59;font:italic 15px/1.35 Georgia,serif;text-align:center}
+.seven-lights{gap:12px;margin:22px auto 14px;flex-wrap:wrap}
+.seven-lights .light-balloon{width:45px;height:57px;padding:0;isolation:isolate;touch-action:manipulation;transition:transform .12s ease}
+.seven-lights .light-balloon:before{inset:0;width:auto;height:auto;border-radius:50% 50% 46% 46%;background:radial-gradient(ellipse at 31% 25%,#fff8c9 0 7%,#ffe7aa 23%,#f0c97b 64%,#d6a75d 100%);border:1px solid #bc925a;box-shadow:inset 4px 3px 7px #fff9, inset -4px -5px 8px #a9773044,0 6px 15px #b46b3740;animation:balloonFloat 2.6s ease-in-out infinite}
+.seven-lights .light-balloon:nth-child(2n):before{animation-delay:-.7s}.seven-lights .light-balloon:nth-child(3n):before{animation-delay:-1.3s}
+.seven-lights .light-balloon:after{content:'';position:absolute;z-index:0;left:50%;bottom:0;width:7px;height:6px;transform:translateX(-50%);background:#dfb972;clip-path:polygon(0 0,100% 0,50% 100%)}
+.seven-lights .light-balloon span{z-index:1;font-size:14px;color:#75452c}
+.seven-lights .light-balloon:active{transform:scale(.9,.82)}
+.seven-lights .light-balloon.lit:before{background:radial-gradient(ellipse at 35% 30%,#fff9df 0 10%,#f4d899 45%,#d1ac73 100%);box-shadow:0 0 18px #e8ae5488}
+.seven-lights .light-balloon.popping:before{animation:balloonPop .42s cubic-bezier(.2,.8,.25,1) forwards}
+.light-petal{position:absolute;z-index:3;left:50%;top:48%;width:7px;height:10px;border-radius:90% 15% 90% 15%;background:#bd334c;opacity:0;pointer-events:none}
+.light-balloon.popping .light-petal{animation:petalBurst .7s ease-out forwards;animation-delay:calc(var(--i,0)*12ms)}
+.light-balloon .light-petal:nth-of-type(1){--i:0;--a:0deg}.light-balloon .light-petal:nth-of-type(2){--i:1;--a:45deg}.light-balloon .light-petal:nth-of-type(3){--i:2;--a:90deg}.light-balloon .light-petal:nth-of-type(4){--i:3;--a:135deg}.light-balloon .light-petal:nth-of-type(5){--i:4;--a:180deg}.light-balloon .light-petal:nth-of-type(6){--i:5;--a:225deg}.light-balloon .light-petal:nth-of-type(7){--i:6;--a:270deg}.light-balloon .light-petal:nth-of-type(8){--i:7;--a:315deg}
+@keyframes balloonFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes balloonPop{20%{transform:scale(1.15,.7)}48%{transform:scale(.12,1.25);opacity:.7}100%{transform:scale(0);opacity:0}}
+@keyframes petalBurst{0%{opacity:0;transform:rotate(var(--a)) translateY(0) scale(.4)}18%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(-42px) scale(1)}}
+@media(max-width:600px){.anniversary-rose{max-width:300px}.anniversary-rose img{max-height:250px}.seven-lights{gap:9px}.seven-lights .light-balloon{width:41px;height:53px}}
+@media(prefers-reduced-motion:reduce){.seven-lights .light-balloon:before,.seven-lights .light-balloon.popping:before,.light-balloon.popping .light-petal{animation:none;transition:none}}
