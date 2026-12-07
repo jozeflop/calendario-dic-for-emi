@@ -156,7 +156,7 @@ function setupAnniversary(x,area,zone){
   chime();
   if(unlocked.length===x.notes.length){
    complete(x.day);
-   zone.innerHTML='<div class="choice-result anniversary-finale"><p>Lo nuestro cambió de forma, pero no de importancia.</p><p>Gracias por todo lo que compartimos y por el respeto con que seguimos cuidándonos. Siempre voy a desearte cosas bonitas y a estar para ti cuando me necesites.</p><p>Te amo, Emi. — Aarón</p></div>';
+   zone.innerHTML='<div class="choice-result anniversary-finale"><p>Lo nuestro cambió de forma, pero no de importancia.</p><p>Gracias por todo lo que compartimos y por el respeto con que seguimos cuidándonos. Siempre voy a desearte cosas bonitas y a estar para ti cuando me necesites.</p><p>Te amo, Emi. TE AMO CON TODO MI CORAZÓN.</p></div>';
    celebrate();
   }
  });
