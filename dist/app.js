@@ -156,7 +156,7 @@ function setupAnniversary(x,area,zone){
   chime();
   if(unlocked.length===x.notes.length){
    complete(x.day);
-   zone.innerHTML='<div class="choice-result anniversary-finale"><p>Lo nuestro cambió de forma, pero no de importancia.</p><p>Gracias por todo lo que compartimos y por el respeto con que seguimos cuidándonos. Siempre voy a desearte cosas bonitas y a estar para ti cuando me necesites.</p><p>Te amo, Emi. TE AMO CON TODO MI CORAZÓN.</p></div>';
+   zone.innerHTML='<div class="choice-result anniversary-finale"><p>Lo nuestro cambió de forma, pero no de importancia. Aunque la distancia nos separe, siempre voy a cuidarte desde donde esté; puedes contar conmigo en cada etapa y en cada momento.</p><p>Gracias por enseñarme tanto y por todo lo que aprendimos juntos: cada aventura, cada instante compartido, las risas infaltables y también los tropiezos y reclamos. Hasta de los días difíciles nos llevamos algo que nos ayudó a crecer. Todo eso forma parte de una historia que guardaré siempre con ternura.</p><p>Siempre estaremos el uno para el otro. Una vez nos prometimos que solo se ama así una vez en la vida, y sigo sintiendo que lo nuestro fue ese amor único. Lo que nos dimos me acompañará hasta la eternidad. Te amo, Emi.</p></div>';
    celebrate();
   }
  });
