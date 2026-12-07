@@ -3,7 +3,7 @@ const Core=CalendarCore,$=id=>document.getElementById(id),esc=v=>String(v).repla
 const order=[3,14,1,17,8,21,5,12,24,6,10,19,2,15,7,22,4,11,18,9,23,13,20,16];
 let safeStorage;try{safeStorage=globalThis.localStorage;}catch{}
 let state=Core.load(safeStorage),lastFocus=null,openedState=false,activeDay=0,cleanup=[],holdCancel=null,audioContext=null,toastTimer=null,lastUnlocked=-1;
-const testerMode=typeof location!=='undefined'&&new URLSearchParams(location.search).get('tester')==='1';
+const testerMode=typeof location!=='undefined'&&(new URLSearchParams(location.search).get('tester')==='1'||location.hash==='#tester');
 const dayAllowed=(day,now=new Date())=>Core.allowed(day,now)||(testerMode&&(day===6||day===7));
 const memoryPath=id=>'assets/memories/memory-'+String(id).padStart(2,'0')+'.jpg';
 const photo=(id,cls='',loading='lazy')=>'<img class="'+cls+'" src="'+memoryPath(id)+'" alt="'+esc(memories[id].alt)+'" loading="'+loading+'" decoding="async" draggable="false">';
@@ -172,5 +172,5 @@ document.addEventListener('keydown',e=>{if($('backdrop').hidden)return;if(e.key=
 const editable=target=>target instanceof Element&&Boolean(target.closest('input,textarea,[contenteditable=true]'));
 document.addEventListener('selectstart',e=>{if(!editable(e.target))e.preventDefault();});document.addEventListener('contextmenu',e=>{if(!editable(e.target))e.preventDefault();});document.addEventListener('dragstart',e=>{if(!editable(e.target))e.preventDefault();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){holdCancel?.();document.querySelectorAll('video').forEach(v=>v.pause());}else refreshClock();});window.addEventListener('blur',()=>holdCancel?.());
-function setupTester(){const tools=$('tester-tools');if(!testerMode){tools.remove();return;}tools.hidden=false;$('tester-day-6').onclick=()=>showGift(6,null);$('tester-day-7').onclick=()=>showGift(7,null);$('tester-exit').onclick=()=>{const url=new URL(location.href);url.searchParams.delete('tester');location.href=url.toString();};}
+function setupTester(){const tools=$('tester-tools');if(!testerMode){tools.remove();return;}tools.hidden=false;$('tester-day-6').onclick=()=>showGift(6,null);$('tester-day-7').onclick=()=>showGift(7,null);$('tester-exit').onclick=()=>{const url=new URL(location.href);url.searchParams.delete('tester');url.hash='';location.href=url.toString();};}
 buildCalendar();if(testerMode)unwrap();setupTester();setInterval(refreshClock,1000);
