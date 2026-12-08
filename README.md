@@ -30,3 +30,5 @@ Despues de completar las cuatro parejas aparece una foto y un secreto. La respue
 ## Procedencia
 
 Esta entrega parte del codigo sincronizado del Site correcto, version 11, commit `867c8b7c3341387dd0a1780dcc8c0baf7884d803`. Sobre esa base se integro la sorpresa del dia 8 aprobada localmente. La publicacion del Site se hace de forma explicita despues de guardar una version; GitHub sirve como historial adicional y no publica el Site por si solo.
+
+La version 12 ya esta publicada y tambien sincronizada a `main` en GitHub. Para el estado detallado y las decisiones que deben conservarse, consultar `PROJECT_MEMORY.md`.
