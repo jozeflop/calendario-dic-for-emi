@@ -1,0 +1,9 @@
+{
+  "name": "calendario-dic-for-emi",
+  "private": true,
+  "scripts": {
+    "dev": "node local-preview.cjs",
+    "build": "node build.cjs",
+    "test": "node verify.cjs && node verify-paris.cjs && node check-day8.cjs"
+  }
+}

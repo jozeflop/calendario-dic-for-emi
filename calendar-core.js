@@ -7,7 +7,7 @@
   function normalize(value){return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/[¿?¡!.,]/g,'').replace(/\s+/g,' ');}
   function accepts(value,answers){return answers.some(answer=>normalize(answer)===normalize(value));}
   function blank(){return {opened:[],solved:[],memories:[],completed:[],sound:true};}
-  function clean(value){const state=blank();if(!value||typeof value!=='object')return state;for(const key of ['opened','solved','completed'])state[key]=[...new Set((Array.isArray(value[key])?value[key]:[]).filter(n=>Number.isInteger(n)&&n>=1&&n<=24))];state.memories=[...new Set((Array.isArray(value.memories)?value.memories:[]).filter(n=>Number.isInteger(n)&&n>=1&&n<=26))];state.sound=true;return state;}
+  function clean(value){const state=blank();if(!value||typeof value!=='object')return state;for(const key of ['opened','solved','completed'])state[key]=[...new Set((Array.isArray(value[key])?value[key]:[]).filter(n=>Number.isInteger(n)&&n>=1&&n<=24))];state.memories=[...new Set((Array.isArray(value.memories)?value.memories:[]).filter(n=>Number.isInteger(n)&&n>=1&&n<=27))];state.sound=true;return state;}
   function load(storage){try{return clean(JSON.parse(storage.getItem(KEY)));}catch{return blank();}}
   function save(storage,state){try{storage.setItem(KEY,JSON.stringify(clean(state)));return true;}catch{return false;}}
   function allowed(day,now=new Date()){return Number.isInteger(day)&&day>=1&&day<=24&&day<=unlocked(now);}

@@ -1,5 +1,6 @@
 /* Cada sorpresa se puede editar aquí. Las fotos originales se conservan intactas. */
 const memories={
+  27:{caption:'Un brindis por los ratitos que compartimos.',alt:'Los dos compartiendo bebidas y un beso'},
   1:{caption:'Me encanta compartir contigo hasta lo más sencillo.',alt:'Una sonrisa y un beso en la mejilla'},
   2:{caption:'De esos ratitos que quiero guardar.',alt:'Un beso cerca de la mejilla'},
   3:{caption:'Tú, yo y una foto más para nosotros.',alt:'Los dos sonriendo juntos'},
