@@ -3,8 +3,8 @@ const Core=CalendarCore,$=id=>document.getElementById(id),esc=v=>String(v).repla
 const order=[3,14,1,17,8,21,5,12,24,6,10,19,2,15,7,22,4,11,18,9,23,13,20,16];
 let safeStorage;try{safeStorage=globalThis.localStorage;}catch{}
 let state=Core.load(safeStorage),lastFocus=null,openedState=false,activeDay=0,cleanup=[],holdCancel=null,audioContext=null,toastTimer=null,lastUnlocked=-1;
-const testerMode=typeof location!=='undefined'&&(new URLSearchParams(location.search).get('tester')==='1'||location.hash==='#tester');
-const dayAllowed=(day,now=new Date())=>Core.allowed(day,now)||(testerMode&&(day===6||day===7));
+const testerMode=location.hash==='#tester';
+const dayAllowed=(day,now=new Date())=>Core.allowed(day,now)||(testerMode&&day===8);
 const memoryPath=id=>'assets/memories/memory-'+String(id).padStart(2,'0')+'.jpg';
 const photo=(id,cls='',loading='lazy')=>'<img class="'+cls+'" src="'+memoryPath(id)+'" alt="'+esc(memories[id].alt)+'" loading="'+loading+'" decoding="async" draggable="false">';
 const starIcon='<svg viewBox="0 0 60 60" class="door-art" aria-hidden="true"><path d="m30 5 6 17 18 2-14 11 4 18-14-10-15 10 5-18L6 24l18-2z"/><path d="M30 14v29M15 26l25 9M22 36l17-11"/></svg>';
@@ -12,7 +12,7 @@ const heartIcon='<svg viewBox="0 0 60 60" class="door-art" aria-hidden="true"><p
 const treeIcon='<svg viewBox="0 0 60 60" class="door-art" aria-hidden="true"><path d="m30 5-12 16h8L13 35h10L9 49h42L37 35h10L34 21h8zM30 49v9"/><path d="m24 25 12 9m-14 6 17 7"/></svg>';
 const bowIcon='<svg viewBox="0 0 60 60" class="door-art" aria-hidden="true"><path d="M29 29C-5 7 0 53 29 31c35-24 30-24 25-12-1 9-12 16-23 12M27 33 17 54l11-5 6 5 1-21M33 33l14 20 1-11 7 3-17-15"/><rect x="26" y="25" width="9" height="9" rx="3"/></svg>';
 const keyIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M9 12v9m0-4h4m-4 4h4"/></svg>';
-function save(){Core.save(safeStorage,state);updateProgress();}
+function save(){if(!testerMode)Core.save(safeStorage,state);updateProgress();}
 function remember(id){if(!state.memories.includes(id)){state.memories.push(id);save();toast('Un recuerdo más en tu álbum');}return id;}
 function complete(day){if(!state.completed.includes(day)){state.completed.push(day);save();}}
 function later(fn,ms){const timer=setTimeout(fn,ms);cleanup.push(()=>clearTimeout(timer));return timer;}
@@ -172,5 +172,14 @@ document.addEventListener('keydown',e=>{if($('backdrop').hidden)return;if(e.key=
 const editable=target=>target instanceof Element&&Boolean(target.closest('input,textarea,[contenteditable=true]'));
 document.addEventListener('selectstart',e=>{if(!editable(e.target))e.preventDefault();});document.addEventListener('contextmenu',e=>{if(!editable(e.target))e.preventDefault();});document.addEventListener('dragstart',e=>{if(!editable(e.target))e.preventDefault();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){holdCancel?.();document.querySelectorAll('video').forEach(v=>v.pause());}else refreshClock();});window.addEventListener('blur',()=>holdCancel?.());
-function setupTester(){const tools=$('tester-tools');if(!testerMode){tools.remove();return;}tools.hidden=false;$('tester-day-6').onclick=()=>showGift(6,null);$('tester-day-7').onclick=()=>showGift(7,null);$('tester-exit').onclick=()=>{const url=new URL(location.href);url.searchParams.delete('tester');url.hash='';location.href=url.toString();};}
+function setupTester(){
+ const tools=$('tester-tools');
+ if(!testerMode)return;
+ tools.hidden=false;
+ $('tester-day-8').onclick=()=>showGift(8,$('tester-day-8'));
+ $('tester-exit').onclick=()=>{location.hash='';};
+}
+window.addEventListener('hashchange',()=>{
+ if((location.hash==='#tester')!==testerMode)location.reload();
+});
 buildCalendar();if(testerMode)unwrap();setupTester();setInterval(refreshClock,1000);
