@@ -3,8 +3,6 @@ const Core=CalendarCore,$=id=>document.getElementById(id),esc=v=>String(v).repla
 const order=[3,14,1,17,8,21,5,12,24,6,10,19,2,15,7,22,4,11,18,9,23,13,20,16];
 let safeStorage;try{safeStorage=globalThis.localStorage;}catch{}
 let state=Core.load(safeStorage),lastFocus=null,openedState=false,activeDay=0,cleanup=[],holdCancel=null,audioContext=null,toastTimer=null,lastUnlocked=-1;
-const testerMode=location.hash==='#tester';
-const dayAllowed=(day,now=new Date())=>Core.allowed(day,now)||(testerMode&&day===8);
 const memoryPath=id=>'assets/memories/memory-'+String(id).padStart(2,'0')+'.jpg';
 const photo=(id,cls='',loading='lazy')=>'<img class="'+cls+'" src="'+memoryPath(id)+'" alt="'+esc(memories[id].alt)+'" loading="'+loading+'" decoding="async" draggable="false">';
 const starIcon='<svg viewBox="0 0 60 60" class="door-art" aria-hidden="true"><path d="m30 5 6 17 18 2-14 11 4 18-14-10-15 10 5-18L6 24l18-2z"/><path d="M30 14v29M15 26l25 9M22 36l17-11"/></svg>';
@@ -12,7 +10,7 @@ const heartIcon='<svg viewBox="0 0 60 60" class="door-art" aria-hidden="true"><p
 const treeIcon='<svg viewBox="0 0 60 60" class="door-art" aria-hidden="true"><path d="m30 5-12 16h8L13 35h10L9 49h42L37 35h10L34 21h8zM30 49v9"/><path d="m24 25 12 9m-14 6 17 7"/></svg>';
 const bowIcon='<svg viewBox="0 0 60 60" class="door-art" aria-hidden="true"><path d="M29 29C-5 7 0 53 29 31c35-24 30-24 25-12-1 9-12 16-23 12M27 33 17 54l11-5 6 5 1-21M33 33l14 20 1-11 7 3-17-15"/><rect x="26" y="25" width="9" height="9" rx="3"/></svg>';
 const keyIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M9 12v9m0-4h4m-4 4h4"/></svg>';
-function save(){if(!testerMode)Core.save(safeStorage,state);updateProgress();}
+function save(){Core.save(safeStorage,state);updateProgress();}
 function remember(id){if(!state.memories.includes(id)){state.memories.push(id);save();toast('Un recuerdo más en tu álbum');}return id;}
 function complete(day){if(!state.completed.includes(day)){state.completed.push(day);save();}}
 function later(fn,ms){const timer=setTimeout(fn,ms);cleanup.push(()=>clearTimeout(timer));return timer;}
@@ -40,18 +38,18 @@ function buildCalendar(){const links='<i></i>'.repeat(18),chains='<span class="c
  for(const day of order){const b=document.createElement('button');b.className='door';b.type='button';b.dataset.day=day;b.innerHTML='<span class="number">'+day+'</span>'+(day===6?heartIcon:day===24?treeIcon:day===18?starIcon:[starIcon,treeIcon,bowIcon][day%3])+chains+'<span class="mini-bow" aria-hidden="true"><i></i></span><span class="visited-mark" aria-hidden="true">✓</span><span class="holdline" aria-hidden="true"></span>';addHold(b,()=>showGift(day,b));$('grid').appendChild(b);}
  addHold($('unwrap'),unwrap,950);refreshClock();updateProgress();
 }
-function refreshClock(){const n=Core.unlocked();if(n!==lastUnlocked){lastUnlocked=n;for(const b of document.querySelectorAll('.door')){const day=Number(b.dataset.day),available=dayAllowed(day,new Date());b.disabled=!available;b.classList.toggle('today',day===n);b.setAttribute('aria-label',available?'Abrir sorpresa del día '+day:'Día '+day+', cerrado hasta el '+day+' de diciembre');}$('today-number').textContent=String(n||1).padStart(2,'0');}
+function refreshClock(){const n=Core.unlocked();if(n!==lastUnlocked){lastUnlocked=n;for(const b of document.querySelectorAll('.door')){const day=Number(b.dataset.day),available=Core.allowed(day,new Date());b.disabled=!available;b.classList.toggle('today',day===n);b.setAttribute('aria-label',available?'Abrir sorpresa del día '+day:'Día '+day+', cerrado hasta el '+day+' de diciembre');}$('today-number').textContent=String(n||1).padStart(2,'0');}
  const seconds=Core.remaining(),h=Math.floor(seconds/3600),m=Math.floor(seconds/60)%60,s=seconds%60;
  $('countdown').textContent=n>=24?'Todas las puertas están disponibles.':n===0?'La primera puerta se abre el 1 de diciembre.':'La siguiente en '+[h,m,s].map(x=>String(x).padStart(2,'0')).join(':');
 }
-function updateProgress(){const opened=state.opened.filter(day=>dayAllowed(day,new Date()));$('opened-count').textContent=opened.length+' de 24 abiertas';$('progress-fill').style.width=opened.length/24*100+'%';$('memory-count').textContent=state.memories.length;document.querySelectorAll('.door').forEach(b=>b.classList.toggle('visited',opened.includes(Number(b.dataset.day))));}
+function updateProgress(){const opened=state.opened.filter(day=>Core.allowed(day,new Date()));$('opened-count').textContent=opened.length+' de 24 abiertas';$('progress-fill').style.width=opened.length/24*100+'%';$('memory-count').textContent=state.memories.length;document.querySelectorAll('.door').forEach(b=>b.classList.toggle('visited',opened.includes(Number(b.dataset.day))));}
 function closeMenu(){const panel=$('menu-panel'),toggle=$('menu-toggle');panel.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Abrir menú');}
 function openModal(label,html,focusBack){closeMenu();clearScene();if(focusBack)lastFocus=focusBack;$('modal-day').textContent=label;$('modal-content').innerHTML=html;$('backdrop').hidden=false;document.body.style.overflow='hidden';$('modal').scrollTop=0;$('close').focus({preventScroll:true});}
 function closeGift(){holdCancel?.();clearScene();$('backdrop').hidden=true;document.body.style.overflow='';activeDay=0;if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});}
 function memoryFigure(id,caption=memories[id].caption){return '<figure class="memory-card">'+photo(id,'','eager')+'<figcaption>'+esc(caption)+'</figcaption></figure><p class="memory-saved">Guardado en Mis recuerdos</p>';}
 function revealMemory(id,zone,day){remember(id);complete(day);zone.innerHTML=memoryFigure(id);zone.hidden=false;celebrate();}
 function productVisual(x){return '<div class="gift-visual"><img class="product-photo" src="assets/products/'+esc(x.image)+'" alt="'+esc(x.brand+' '+x.product)+'" decoding="async" draggable="false">'+(x.mode==='secret'?'<button class="secret-button '+(state.memories.includes(x.memory)?'found':'')+'" id="secret" aria-label="Descubrir el recuerdo escondido">✧</button>':'')+'</div>';}
-function showGift(day,button){if(!dayAllowed(day,new Date())){toast('Esta puerta se abre el '+day+' de diciembre');return;}holdCancel?.();const x=gifts[day-1];activeDay=day;if(x.quiz&&!state.solved.includes(day)){showQuiz(x,button);return;}if(!state.opened.includes(day)){state.opened.push(day);save();}chime();
+function showGift(day,button){if(!Core.allowed(day,new Date())){toast('Esta puerta se abre el '+day+' de diciembre');return;}holdCancel?.();const x=gifts[day-1];activeDay=day;if(x.quiz&&!state.solved.includes(day)){showQuiz(x,button);return;}if(!state.opened.includes(day)){state.opened.push(day);save();}chime();
  const label='Día '+String(day).padStart(2,'0')+' · '+(day===6?'Nuestro 6':day===18?'Un deseo':day===24?'Feliz Navidad':'Una sorpresa para ti');
  if(x.mode==='sweaters'){renderSweaters(x,button);return;}
  if(x.mode==='paris'){renderParis(x,button);return;}
@@ -172,14 +170,4 @@ document.addEventListener('keydown',e=>{if($('backdrop').hidden)return;if(e.key=
 const editable=target=>target instanceof Element&&Boolean(target.closest('input,textarea,[contenteditable=true]'));
 document.addEventListener('selectstart',e=>{if(!editable(e.target))e.preventDefault();});document.addEventListener('contextmenu',e=>{if(!editable(e.target))e.preventDefault();});document.addEventListener('dragstart',e=>{if(!editable(e.target))e.preventDefault();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){holdCancel?.();document.querySelectorAll('video').forEach(v=>v.pause());}else refreshClock();});window.addEventListener('blur',()=>holdCancel?.());
-function setupTester(){
- const tools=$('tester-tools');
- if(!testerMode)return;
- tools.hidden=false;
- $('tester-day-8').onclick=()=>showGift(8,$('tester-day-8'));
- $('tester-exit').onclick=()=>{location.hash='';};
-}
-window.addEventListener('hashchange',()=>{
- if((location.hash==='#tester')!==testerMode)location.reload();
-});
-buildCalendar();if(testerMode)unwrap();setupTester();setInterval(refreshClock,1000);
+buildCalendar();setInterval(refreshClock,1000);

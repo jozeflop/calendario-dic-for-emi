@@ -11,15 +11,10 @@ const badStorage={getItem(){throw Error('blocked');},setItem(){throw Error('bloc
 assert.deepEqual(core.clean({opened:[1,1,25,'2',-1],memories:[11,11,27],solved:[2],completed:[]}).opened,[1]);
 const used=new Set();for(const x of gifts){if(x.image)assert.ok(fs.existsSync(path.join(root,'assets/products',x.image)),x.image);for(const id of [x.memory,...(x.photos||[])]){assert.ok(memories[id]);used.add(id);assert.ok(fs.existsSync(path.join(root,'assets/memories',`memory-${String(id).padStart(2,'0')}.jpg`)),`photo ${id}`);}if(x.video)assert.ok(fs.existsSync(path.join(root,'assets/memories',x.video)));}assert.equal(used.size,26);
 for(const file of ['app.js','calendar-core.js','calendar-data.js','sweaters.js'])new vm.Script(fs.readFileSync(path.join(root,file),'utf8'),{filename:file});
-const html=fs.readFileSync(path.join(root,'index.html'),'utf8');assert.ok(!html.includes('__ADVENT_PREVIEW_DAY__'));assert.equal((html.match(/<h1\b/g)||[]).length,1);assert.ok(html.includes('id="tester-tools"'));const app=fs.readFileSync(path.join(root,'app.js'),'utf8');assert.ok(html.includes('id="tester-day-8"'));
-const testerLogic=app.split('\n').filter(line=>line.startsWith('const testerMode=')||line.startsWith('const dayAllowed=')).join('\n');
-for(const [hash,search] of [['#tester',''],['',''],['','?tester=1'],['#tester-extra','']]){
- const dayAllowed=vm.runInNewContext(testerLogic+';dayAllowed',{Core:core,location:{hash,search}});
- for(const date of ['2026-12-01T04:59:59Z','2026-12-08T04:59:59Z','2026-12-08T05:00:00Z']){
-  const now=new Date(date);
-  for(let day=1;day<=24;day++)assert.equal(dayAllowed(day,now),core.allowed(day,now)||(hash==='#tester'&&day===8),hash+' '+search+' '+date+' día '+day);
- }
-}
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8');assert.ok(!html.includes('__ADVENT_PREVIEW_DAY__'));assert.equal((html.match(/<h1\b/g)||[]).length,1);const app=fs.readFileSync(path.join(root,'app.js'),'utf8');
+assert.doesNotMatch(html+app,/tester/i);
+assert.equal(core.allowed(8,new Date('2026-12-08T04:59:59Z')),false);
+assert.equal(core.allowed(8,new Date('2026-12-08T05:00:00Z')),true);
 assert.ok(gifts[5].notes.length===7);assert.ok(gifts[5].notes.every(n=>!n.toLowerCase().includes('sonrisa')));assert.ok(fs.existsSync(path.join(root,'assets','anniversary-roses.png')));
 const css=fs.readFileSync(path.join(root,'styles.css'),'utf8');assert.ok(css.includes('-webkit-touch-callout:none'));assert.ok(css.includes('user-select:text'));assert.ok(css.includes('prefers-reduced-motion'));
 if(fs.existsSync(path.join(root,'dist'))){for(const file of ['index.html','styles.css','app.js','calendar-core.js','calendar-data.js','sweaters.js','sweaters.css','anniversary.css'])assert.equal(fs.readFileSync(path.join(root,file),'utf8'),fs.readFileSync(path.join(root,'dist',file),'utf8'),`${file} dist matches`);assert.ok(fs.existsSync(path.join(root,'dist','assets','anniversary-roses.png')));assert.ok(!fs.existsSync(path.join(root,'dist','preview-dia24.cjs')));}

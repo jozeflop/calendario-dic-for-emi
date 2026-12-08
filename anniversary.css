@@ -1,7 +1,4 @@
-.tester-tools{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:0 auto 14px;color:#70223c;font-size:13px}
-.tester-tools[hidden]{display:none}
-.tester-tools button{padding:8px 13px;border:1px solid #bc8790;border-radius:20px;background:#fff8ef;color:#70223c;font:inherit}
-.tester-tools button:focus-visible,.light-balloon:focus-visible{outline:3px solid #a6425b;outline-offset:3px}
+.light-balloon:focus-visible{outline:3px solid #a6425b;outline-offset:3px}
 .anniversary-rose{max-width:350px;margin:18px auto 22px;padding:9px;background:linear-gradient(135deg,#fff9ef,#eedbd0);border:1px solid #d8bca8;border-radius:15px;box-shadow:0 14px 34px #651c3020}
 .anniversary-rose img{display:block;width:100%;max-height:300px;object-fit:cover;object-position:center 44%;border-radius:10px}
 .anniversary-rose figcaption{padding:9px 8px 3px;color:#805b59;font:italic 15px/1.35 Georgia,serif;text-align:center}
